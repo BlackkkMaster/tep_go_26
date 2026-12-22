@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: student
+      POSTGRES_PASSWORD: local_training_only
+      POSTGRES_DB: tasks_lab
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/work/sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "student", "-d", "tasks_lab"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pgdata:
